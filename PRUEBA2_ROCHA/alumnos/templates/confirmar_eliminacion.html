@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Eliminar Alumno{% endblock %}
+{% block content %}
+
+<div class="card shadow-sm">
+  <div class="card-header bg-danger text-white">
+    <h5 class="m-0">Eliminar Alumno</h5>
+  </div>
+  <div class="card-body">
+    <p>¿Seguro que deseas eliminar al alumno <strong>{{ alumno.nombre }}</strong> ({{ alumno.rut_formateado }})?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger">Eliminar</button>
+      <a class="btn btn-secondary" href="{% url 'listado_alumnos' %}">Cancelar</a>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

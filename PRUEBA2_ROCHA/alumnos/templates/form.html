@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Formulario Alumno{% endblock %}
+{% block content %}
+
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h5 class="m-0">{{ titulo }}</h5>
+  </div>
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-4">
+          {{ form.rut.label_tag }}{{ form.rut }}
+        </div>
+        <div class="col-md-8">
+          {{ form.nombre.label_tag }}{{ form.nombre }}
+        </div>
+        <div class="col-md-4">
+          {{ form.nota1.label_tag }}{{ form.nota1 }}
+        </div>
+        <div class="col-md-4">
+          {{ form.nota2.label_tag }}{{ form.nota2 }}
+        </div>
+        <div class="col-md-4">
+          {{ form.nota3.label_tag }}{{ form.nota3 }}
+        </div>
+        <div class="col-md-8">
+          {{ form.carrera.label_tag }}{{ form.carrera }}
+        </div>
+      </div>
+
+      {% if form.errors %}
+        <div class="alert alert-danger mt-4">
+          <ul class="mb-0">
+            {% for field in form %}
+              {% for error in field.errors %}
+                <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+              {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a href="{% url 'listado_alumnos' %}" class="btn btn-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

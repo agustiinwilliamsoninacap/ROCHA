@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <!-- Título principal -->
+  <div class="text-center mb-4">
+    <h1 class="display-6 fw-bold text-primary">Sistema de Gestión de Alumnos</h1>
+    <p class="text-muted">Instituto de Educación Superior</p>
+    <hr class="w-50 mx-auto">
+  </div>
+
+  <!-- Descripción del proyecto -->
+  <div class="card shadow-sm mb-5">
+    <div class="card-body">
+      <h4 class="card-title text-secondary">Descripción del Proyecto</h4>
+      <p class="card-text mt-3">
+        Se desea implementar un <strong>sistema web</strong> que permita almacenar los datos de los alumnos de una
+        institución de educación superior. El sistema fue diseñado con el objetivo de optimizar la gestión académica,
+        permitiendo un manejo eficiente de la información.
+      </p>
+      <p class="card-text">
+        <strong>El sistema cuenta con las siguientes funcionalidades principales:</strong>
+      </p>
+      <ul>
+        <li>Desplegar el listado de todos los alumnos registrados.</li>
+        <li>Buscar un alumno específico mediante su nombre o RUT.</li>
+        <li>Agregar nuevos alumnos al sistema.</li>
+        <li>Modificar la información existente de los alumnos.</li>
+        <li>Eliminar registros de alumnos cuando sea necesario.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
